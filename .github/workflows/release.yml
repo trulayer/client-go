@@ -18,13 +18,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           # For workflow_dispatch the tag doesn't exist yet — check out main
           # so the next step can create and push it. For tag-push events,
           # github.ref already points to the tag.
           ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: '1.22'
       - name: Determine module and version
